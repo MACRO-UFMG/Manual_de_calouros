@@ -6,7 +6,7 @@ Este repositório foi criado para ajudar os novos integrantes a se ambientarem c
 
 ## Conexão via SSH
 
-Nas primeiras aplicações, é comum que o robô possua um módulo embarcado com algum computador acoplado. Para acessar esse computador sem a necessidade de conexão por cabo, utilizamos o **SSH (Secure Shell)**. O seu computador deve estar conectado na mesma rede Wi-Fi do computador embarcado.
+Nas primeiras aplicações, é comum que o robô possua um módulo embarcado com algum computador acoplado. Para acessar esse computador sem a necessidade de conexão por cabo, utilizamos o **SSH (Secure Shell)**. O seu computador deve estar conectado na mesma rede Wi-Fi do computador embarcado para funcionar.
 
 ### Comandos básicos
 Para se conectar remotamente a partir de outro computador:
@@ -21,4 +21,8 @@ Depois de já estar conectado à rede, também é possível acessar pelo nome de
 ```bash
 ssh usuario@nome.local -XY
 ```
+
+## iRobot Create
+
+O robô mais simples para comecar a usar para aprender no laboratorio eh o iRobot Create. Serao usados repositorios ja existentes
 
