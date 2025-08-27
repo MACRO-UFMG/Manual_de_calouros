@@ -51,6 +51,7 @@ e
 ```bash
 rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_optical_frame 100
 ```
+---
 
 ## Comunicacao via rede
 
@@ -65,8 +66,7 @@ Dentro do arquivo .bashrc adicione 2 linhas de codigo usando o IP do Master (nes
 export ROS_MASTER_URI=http://ip_do_computador_acoplado:TCP_usada_pelo_roscore
 export ROS_HOSTNAME=ip_do_computador_acoplado
 ```
-
-
+---
 
 
 
