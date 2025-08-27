@@ -2,10 +2,9 @@
 
 Este repositório foi criado para ajudar os novos integrantes a se ambientarem com o laboratório nesta etapa inicial.  
 
+---
 
 ## Conexão via SSH
-
-A melhor maneira de começar a entender os conceitos de robótica aplicados no laboratório é utilizando o robô mais simples disponível: o **iRobot Create**.  
 
 Nas primeiras aplicações, é comum que o robô possua um módulo embarcado com algum computador acoplado. Para acessar esse computador sem a necessidade de conexão por cabo, utilizamos o **SSH (Secure Shell)**.  
 
