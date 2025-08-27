@@ -1,6 +1,6 @@
 # 📘 Manual de Calouros - CORO
 
-Bem-vindo(a) ao **Laboratório XYZ**! 🎉  
+Bem-vindo(a) ao **CORO**! 🎉  
 Este repositório foi criado para ajudar os novos integrantes a se ambientarem com as regras, práticas, ferramentas e projetos do laboratório.  
 
 ---
