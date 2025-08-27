@@ -59,6 +59,9 @@ rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_o
 
 rosrun gmapping slam_gmapping scan:=/scan _base_frame:=base_link _odom_frame:=odom _linearUpdate:=0.05 _angularUpdate:=0.05 _map_update_interval:=0.5 odom:=/camera/odom/sample
 
+rosrun simple_nav simple_nav_node
+
+
 
 
 
