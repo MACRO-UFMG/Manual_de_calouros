@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<launch>
+
+<!-- =============================== Velodyne node ===================================== -->
+<node name="velodyne_node" pkg="hokuyo_3dscan" type="hokuyo_3D_Coppelia.py" output="screen"> <!-- id=2 -->
+ </node>
+
+
+<!-- =============================== Rviz ===================================== -->
+<node name="rviz" pkg="rviz" type="rviz" args="-d $(find hokuyo_3dscan)/rviz/conf_1.rviz" output="screen">
+ </node>
+
+
+
+</launch>  

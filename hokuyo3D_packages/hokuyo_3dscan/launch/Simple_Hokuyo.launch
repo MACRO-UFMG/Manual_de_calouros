@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<launch>
+
+
+
+<!-- =============================== Hokuyo 30Lx-ew ===================================== -->
+<node name="urg_node" pkg="urg_node" type="urg_node" output="screen">
+   <param name="ip_address" value="192.168.0.10"/>
+   <param name="frame_id" value="laser0_frame"/>
+   <param name="calibrate_time" value="true"/>
+   <param name="publish_intensity" value="false"/>
+   <param name="publish_multiecho" value="false"/>
+   <param name="angle_min" value="-1.570797"/>
+   <param name="angle_max" value="1.570797"/>
+ </node>
+
+<!-- =============================== Rviz ===================================== -->
+<node name="rviz" pkg="rviz" type="rviz" args="-d $(find hokuyo_3dscan)/rviz/conf_simple.rviz" output="screen">
+ </node>
+
+
+
+</launch>  
