@@ -22,7 +22,45 @@ Depois de já estar conectado à rede, também é possível acessar pelo nome de
 ssh usuario@nome.local -XY
 ```
 
+---
+
 ## iRobot Create
 
 O robô mais simples para comecar a usar para aprender no laboratorio eh o iRobot Create. Serao usados repositorios ja existentes
+
+---
+
+## Transformadas
+
+Para o robo saber onde ele esta no espaco ele precisa de transformadas conectando todos seus elementos. Foram usadas uma transformada estatica para o robo localizar o laser (Hokuyo), 2 para localizar a camera e uma transformada dinamica (pacote odom_tf_publisher_cpp). Cada parametro corresponde a distancia em relacao a cada eixo do espaco (pesquisar isto depois). 
+
+### Comandos básicos
+Transformada dinamica:
+```bash
+rosrun odom_tf_publisher_cpp odom_to_tf
+```
+Transformada do laser:
+```bash
+rosrun tf static_transform_publisher 0.065 0.0 0.2 0 0 3.1416 base_link laser0_frame 100
+```
+Transformadas da camera
+```bash
+rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_odom_frame 100
+```
+e
+```bash
+rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_optical_frame 100
+```
+
+
+
+
+
+
+rosrun gmapping slam_gmapping scan:=/scan _base_frame:=base_link _odom_frame:=odom _linearUpdate:=0.05 _angularUpdate:=0.05 _map_update_interval:=0.5 odom:=/camera/odom/sample
+
+
+
+
+
 
