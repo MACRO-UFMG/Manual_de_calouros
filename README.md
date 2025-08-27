@@ -66,6 +66,8 @@ Dentro do arquivo .bashrc adicione 2 linhas de codigo usando o IP do Master (nes
 export ROS_MASTER_URI=http://ip_do_computador_acoplado:TCP_usada_pelo_roscore
 export ROS_HOSTNAME=ip_do_computador_acoplado
 ```
+Caso nao precise mais usar este IP especifico (como por exemplo fazer uma simulacao) apenas comente estas 2 linhas de codigo usando "#"
+
 ---
 
 
