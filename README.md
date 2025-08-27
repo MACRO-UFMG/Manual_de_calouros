@@ -6,7 +6,7 @@ Este repositório foi criado para ajudar os novos integrantes a se ambientarem c
 
 ## Conexão via SSH
 
-Nas primeiras aplicações, é comum que o robô possua um módulo embarcado com algum computador acoplado. Para acessar esse computador sem a necessidade de conexão por cabo, utilizamos o **SSH (Secure Shell)**.  
+Nas primeiras aplicações, é comum que o robô possua um módulo embarcado com algum computador acoplado. Para acessar esse computador sem a necessidade de conexão por cabo, utilizamos o **SSH (Secure Shell)**. O seu computador deve estar conectado na mesma rede Wi-Fi do computador embarcado.
 
 ### Comandos básicos
 Para se conectar remotamente a partir de outro computador:
