@@ -60,33 +60,11 @@ https://github.com/AutonomyLab/create_robot
 
 ---
 
-## Laser Hokuyo
-
-O laser é a ferramenta para o escaneamento do ambiente, e aprender a usá-lo é essencial. Para ativar o laser use o comando:
-```bash
-roslaunch hokuyo_3dscan Hokuyo3D.launch
-```
-Para visualizar o funcionamento do laser pelo RVIZ:
-1. Abra o RVIZ
-2. No canto inferior esquerdo clique em Add --> By topic --> LaserScan
-3. Em fixed Frame digite/escolha "laser0_frame" 
-
----
-
-## Câmera T265
-
-A câmera usada no modulo acoplado tem como principal funcao fornecer a sua odometria. Isso pode ajudar em varias casos, como por exemplo o SLAM (Simultaneous Localization and Mapping) 
-Para ativar o laser use o comando:
-```bash
-roslaunch realsense2_camera rs_t265.launch
-```
-A câmera possui diversos tópicos publicados, como odometria, imagem, entre outros. No momento inicial, o mais importante é o tópico de odometria.
-
----
-
 ## Transformadas
 
-Para o robô saber onde ele esta no espaco ele precisa de transformadas conectando todos seus elementos. Foram usadas: 
+Para que o robô saiba sua posição no espaço, ele precisa de transformadas que conectem todos os seus elementos acoplados. No caso do iRobot Create, ele possui um módulo com um laser e uma câmera. Cada um desses elementos possui transformadas com valores baseados em medições de distância realizadas no laboratório, correspondentes do centro do robô até o elemento acoplado, além de outros parâmetros, como especificado nos comandos. É recomendável realizar suas próprias medições para maior precisão.
+
+Foram usadas: 
 - 1  transformada estática para o robô localizar o laser (Hokuyo);
 - 2 para localizar a câmera;
 - 1 transformada dinâmica (pacote odom_tf_publisher_cpp).
@@ -109,6 +87,30 @@ e
 ```bash
 rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_optical_frame 100
 ```
+
+---
+
+## Laser Hokuyo
+
+O laser é a ferramenta para o escaneamento do ambiente, e aprender a usá-lo é essencial. Para ativar o laser use o comando:
+```bash
+roslaunch hokuyo_3dscan Hokuyo3D.launch
+```
+Para visualizar o funcionamento do laser pelo RVIZ:
+1. Abra o RVIZ
+2. No canto inferior esquerdo clique em Add --> By topic --> LaserScan
+3. Em fixed Frame digite/escolha "laser0_frame" 
+
+---
+
+## Câmera T265
+
+A câmera usada no modulo acoplado tem como principal funcao fornecer a sua odometria. Isso pode ajudar em varias casos, como por exemplo o SLAM (Simultaneous Localization and Mapping) 
+Para ativar o laser use o comando:
+```bash
+roslaunch realsense2_camera rs_t265.launch
+```
+A câmera possui diversos tópicos publicados, como odometria, imagem, entre outros. No momento inicial, o mais importante é o tópico de odometria.
 
 ---
 
