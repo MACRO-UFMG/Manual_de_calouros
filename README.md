@@ -70,6 +70,19 @@ Caso nao precise mais usar este IP especifico (como por exemplo fazer uma simula
 
 ---
 
+## Laser Hokuyo
+
+O laser eh a ferramenta para escaneamento do ambiente e aprender a usa-lo eh essencial. 
+Para ativar o laser use o comando:
+```bash
+roslaunch hokuyo_3dscan Hokuyo3D.launch
+```
+Para visualizar o funcionamento do laser pelo RVIZ:
+1. Abra o RVIZ
+2. No canto inferior esquerdo clique em Add --> By topic --> LaserScan
+3. Em fixed Frame digite/escolha "laser0_frame" 
+
+
 
 
 
