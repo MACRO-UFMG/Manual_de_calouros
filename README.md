@@ -49,7 +49,7 @@ Caso nao precise mais usar este IP especifico (como por exemplo fazer uma simula
 
 Na prática, o SLAM é fundamental para que robôs móveis possam navegar em ambientes desconhecidos sem depender de mapas pré-existentes.  
 
-No ROS, um dos pacotes mais usados para isso é o **Gmapping**, que utiliza dados do laser e da odometria do robô (ou de uma câmera, por exemplo) para construir o mapa e estimar a posição ao mesmo tempo.  
+No ROS, um dos pacotes mais usados para isso é o **Gmapping**, que utiliza dados do laser e da odometria do robô (ou de uma câmera, por exemplo) para construir o mapa e estimar a posição ao mesmo tempo.
 
 ---
 
@@ -61,8 +61,7 @@ O robô mais simples para comecar a usar para aprender no laboratorio eh o iRobo
 
 ## Laser Hokuyo
 
-O laser eh a ferramenta para escaneamento do ambiente e aprender a usa-lo eh essencial. 
-Para ativar o laser use o comando:
+O laser é a ferramenta para o escaneamento do ambiente, e aprender a usá-lo é essencial. Para ativar o laser use o comando:
 ```bash
 roslaunch hokuyo_3dscan Hokuyo3D.launch
 ```
@@ -112,7 +111,18 @@ e
 ```bash
 rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_optical_frame 100
 ```
+---
 
+## Mapeamento usando SLAM
 
+```bash
 rosrun gmapping slam_gmapping scan:=/scan _base_frame:=base_link _odom_frame:=odom _linearUpdate:=0.05 _angularUpdate:=0.05 _map_update_interval:=0.5 odom:=/camera/odom/sample
+```
+---
+
+## Comando ponto a ponto
+
+```bash
 rosrun simple_nav simple_nav_node
+```
+
