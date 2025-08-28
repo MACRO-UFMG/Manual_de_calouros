@@ -33,9 +33,11 @@ O robô mais simples para comecar a usar para aprender no laboratorio eh o iRobo
 ## Transformadas
 
 Para o robo saber onde ele esta no espaco ele precisa de transformadas conectando todos seus elementos. Foram usadas: 
-1  transformada estatica para o robo localizar o laser (Hokuyo) 
-2 para localizar a camera 
-uma transformada dinamica (pacote odom_tf_publisher_cpp). Cada parâmetro corresponde a uma distância ou rotação em relação a cada eixo do espaço
+- 1  transformada estatica para o robo localizar o laser (Hokuyo) 
+- 2 para localizar a camera 
+- 1 transformada dinamica (pacote odom_tf_publisher_cpp).
+  
+  Cada parâmetro corresponde a uma distância ou rotação em relação a cada eixo do espaço
 
 ### Comandos básicos
 Transformada dinâmica:
