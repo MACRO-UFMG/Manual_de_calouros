@@ -24,9 +24,7 @@ ssh usuario@nome.local -XY
 
 ## Comunicacao via rede
 
-Para o seu computador receber os dados do robo voce precisa configurar os seus parametros do ROS para se conectar no mesmo Master que o robo. 
-
-Para fazer isso acesse o terminal do seu computador e use:
+Para que o seu computador receba os dados do robô, é necessário configurar os parâmetros do ROS para se conectar ao mesmo Master que o robô. Para fazer isso acesse o terminal do seu computador e use:
 ```bash
  nano ~/.bashrc
 ```
@@ -35,7 +33,7 @@ Dentro do arquivo .bashrc adicione 2 linhas de codigo usando o IP do Master (nes
 export ROS_MASTER_URI=http://ip_do_computador_acoplado:11311
 export ROS_HOSTNAME=ip_do_computador_acoplado
 ```
-Caso nao precise mais usar este IP especifico (como por exemplo fazer uma simulacao) apenas comente estas 2 linhas de codigo usando "#"
+Caso não seja mais necessário usar esse IP específico (por exemplo, ao fazer uma simulação), basta comentar essas duas linhas de código utilizando "#".
 
 ---
 
@@ -55,7 +53,10 @@ No ROS, um dos pacotes mais usados para isso é o **Gmapping**, que utiliza dado
 
 ## iRobot Create
 
-O robô mais simples para comecar a usar para aprender no laboratorio eh o iRobot Create. Serao usados repositorios ja existentes
+O robô mais simples para começar a aprender no laboratório é o iRobot Create. Já existe um repositório no GitHub contendo todos os seus drivers para diversas versões do ROS.
+```bash
+https://github.com/AutonomyLab/create_robot
+```
 
 ---
 
@@ -79,21 +80,18 @@ Para ativar o laser use o comando:
 ```bash
 roslaunch realsense2_camera rs_t265.launch
 ```
-Para visualizar o funcionamento da câmera pelo RVIZ:
-1. Abra o RVIZ
-2. No canto inferior esquerdo clique em Add --> By topic --> (
-3. Em fixed Frame digite/escolha "laser0_frame"
+A câmera possui diversos tópicos publicados, como odometria, imagem, entre outros. No momento inicial, o mais importante é o tópico de odometria.
 
 ---
 
 ## Transformadas
 
-Para o robo saber onde ele esta no espaco ele precisa de transformadas conectando todos seus elementos. Foram usadas: 
-- 1  transformada estatica para o robo localizar o laser (Hokuyo) 
-- 2 para localizar a camera 
-- 1 transformada dinamica (pacote odom_tf_publisher_cpp).
+Para o robô saber onde ele esta no espaco ele precisa de transformadas conectando todos seus elementos. Foram usadas: 
+- 1  transformada estática para o robô localizar o laser (Hokuyo);
+- 2 para localizar a câmera;
+- 1 transformada dinâmica (pacote odom_tf_publisher_cpp).
   
-  Cada parâmetro corresponde a uma distância ou rotação em relação a cada eixo do espaço
+  Cada parâmetro corresponde a uma distância ou rotação em relação a cada eixo do espaço.
 
 Transformada dinâmica:
 ```bash
@@ -103,7 +101,7 @@ Transformada do laser:
 ```bash
 rosrun tf static_transform_publisher 0.065 0.0 0.2 0 0 3.1416 base_link laser0_frame 100
 ```
-Transformadas da câmera
+Transformadas da câmera:
 ```bash
 rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_odom_frame 100
 ```
@@ -111,18 +109,29 @@ e
 ```bash
 rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_optical_frame 100
 ```
+
 ---
 
 ## Mapeamento usando SLAM
 
+Depois de ativar o laser, a câmera e as transformadas, já é possível começar a usar o SLAM com o Gmapping. Para executá-lo, utilize o comando:
 ```bash
 rosrun gmapping slam_gmapping scan:=/scan _base_frame:=base_link _odom_frame:=odom _linearUpdate:=0.05 _angularUpdate:=0.05 _map_update_interval:=0.5 odom:=/camera/odom/sample
 ```
+Para visualizar o mapa pelo RVIZ:
+1. No canto inferior esquerdo clique em Add --> By topic --> Map
+2. Em fixed Frame digite/escolha "map"
+
 ---
 
 ## Comando ponto a ponto
 
+O comando abaixo utiliza um pacote (já existente neste repositório) que permite selecionar um ponto no RViz e publica uma velocidade (cmd_vel) para que o robô se desloque até o ponto escolhido.
 ```bash
 rosrun simple_nav simple_nav_node
 ```
+Para escolher um ponto pelo RVIZ:
+1. Na barra superior escolha 2D Nav Goal (seta roxa)
+2. Aperte no lugar escolhido para o robô ir
+
 
