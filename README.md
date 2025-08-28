@@ -59,33 +59,6 @@ O robô mais simples para comecar a usar para aprender no laboratorio eh o iRobo
 
 ---
 
-## Transformadas
-
-Para o robo saber onde ele esta no espaco ele precisa de transformadas conectando todos seus elementos. Foram usadas: 
-- 1  transformada estatica para o robo localizar o laser (Hokuyo) 
-- 2 para localizar a camera 
-- 1 transformada dinamica (pacote odom_tf_publisher_cpp).
-  
-  Cada parâmetro corresponde a uma distância ou rotação em relação a cada eixo do espaço
-
-Transformada dinâmica:
-```bash
-rosrun odom_tf_publisher_cpp odom_to_tf
-```
-Transformada do laser:
-```bash
-rosrun tf static_transform_publisher 0.065 0.0 0.2 0 0 3.1416 base_link laser0_frame 100
-```
-Transformadas da câmera
-```bash
-rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_odom_frame 100
-```
-e
-```bash
-rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_optical_frame 100
-```
----
-
 ## Laser Hokuyo
 
 O laser eh a ferramenta para escaneamento do ambiente e aprender a usa-lo eh essencial. 
