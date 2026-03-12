@@ -81,11 +81,11 @@ rosrun tf static_transform_publisher 0.065 0.0 0.2 0 0 3.1416 base_link laser0_f
 ```
 Transformadas da câmera:
 ```bash
-rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_odom_frame 100
+rosrun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_odom_frame 100
 ```
 e
 ```bash
-rorun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_optical_frame 100
+rosrun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_optical_frame 100
 ```
 
 ---
