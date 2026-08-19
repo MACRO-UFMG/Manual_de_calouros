@@ -1,6 +1,30 @@
 # Manual de Calouros - CORO
 
-Este repositório foi criado para ajudar os novos integrantes a se ambientarem com o laboratório nesta etapa inicial.  
+Este repositório foi criado para ajudar os novos integrantes a se ambientarem com o laboratório nesta etapa inicial. 
+
+O objetivo final é criar e salvar o mapa do Laboratório pelo programa RViz e fazer o robô se locomover de forma autônoma a partir de um ponto selecionado no mapa.
+
+
+---
+## Bateria
+
+Antes de ligar o robô, sempre verifique a tensão da bateria. Essa etapa é essencial para evitar danos à bateria e garantir sua maior vida útil.
+
+O robô utiliza uma bateria LiPo (Lítio-Polímero) do tipo 3S, composta por 3 células ligadas em série. Cada célula possui tensão nominal de 3,7 V, resultando em uma tensão nominal total de 11,1 V. Quando totalmente carregada, a bateria atinge 12,6 V (4,2 V por célula).
+
+Para preservar a vida útil da bateria, recomenda-se não utilizá-la abaixo de aproximadamente 20% de carga. Em uma bateria 3S, isso corresponde a cerca de 11,2 V em repouso. Tensões iguais ou inferiores a 9,9 V (3,3 V por célula) indicam um estado crítico e a bateria deve ser recarregada imediatamente. Evite continuar utilizando a bateria nessa condição.
+
+|     Carga aproximada | Tensão por célula |   Tensão total (3S) |
+| -------------------: | ----------------: | ------------------: |
+|                 100% |            4,20 V |             12,60 V |
+|                  80% |          ≈ 4,05 V |           ≈ 12,15 V |
+|                  50% |          ≈ 3,85 V |           ≈ 11,55 V |
+|                  20% |          ≈ 3,74 V |           ≈ 11,22 V |
+| 0% (não recomendado) |          ≈ 3,30 V |            ≈ 9,90 V |
+
+
+
+
 
 ---
 
@@ -92,7 +116,18 @@ rosrun tf static_transform_publisher 0.14 0.0 0.16 0 0 0 base_link camera_accel_
 
 ## Laser Hokuyo
 
-O laser é a ferramenta para o escaneamento do ambiente, e aprender a usá-lo é essencial. Para ativar o laser use o comando:
+O laser é a ferramenta para o escaneamento do ambiente, e aprender a usá-lo é essencial. 
+
+Primeiro passo é conferir se a porta ethernet possui um endereço IP 
+
+```bash
+ifconfig
+```
+O endereço IP é importante para a comunicação entre computador e laser.
+
+Caso a entrada não possua o endereço é necessario que seja feito uma atribuição manualmente.
+
+Para ativar o laser use o comando:
 ```bash
 roslaunch hokuyo_3dscan Hokuyo3D.launch
 ```
